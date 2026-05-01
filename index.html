@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Killer Month 2 | Week 1 – Technology & Inventions | B2 Reading Assessment</title>
+    <style>
+        :root {
+            --deep-navy: #060d1a;
+            --navy: #0a1628;
+            --mid-blue: #0d1f3c;
+            --card-bg: #0f2440;
+            --card-border: #1a3a5c;
+            --accent-cyan: #00b4d8;
+            --accent-bright: #48cae4;
+            --accent-light: #90e0ef;
+            --accent-glow: #00d4ff;
+            --white: #f8fafc;
+            --soft-white: #e2e8f0;
+            --text-light: #cbd5e1;
+            --text-muted: #94a3b8;
+            --gold: #f0c060;
+            --success: #2dd4bf;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --font-main: 'Times New Roman', 'Georgia', 'Cambria', 'Palatino Linotype', 'Book Antiqua', serif;
+            --font-mono: 'Courier New', 'Consolas', 'Monaco', monospace;
+            --shadow-card: 0 4px 24px rgba(0, 140, 210, 0.12), 0 1px 3px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 32px rgba(0, 180, 216, 0.18), 0 0 8px rgba(72, 202, 228, 0.25);
+            --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 160, 220, 0.15);
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--deep-navy);
+            background-image:
+                radial-gradient(ellipse at 15% 10%, rgba(0, 140, 220, 0.10) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 85%, rgba(0, 180, 216, 0.08) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(15, 36, 64, 0.6) 0%, var(--deep-navy) 100%);
+            min-height: 100vh;
+            color: var(--soft-white);
+            line-height: 1.6;
+            letter-spacing: 0.015em;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ── Ambient geometric background shapes ── */
+        .bg-geometry {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+        }
+        .bg-hex-large {
+            top: -120px;
+            right: -100px;
+            width: 500px;
+            height: 580px;
+            border: 1.5px solid rgba(72, 202, 228, 0.12);
+            border-radius: 40% 35% 50% 30% / 38% 45% 35% 42%;
+            transform: rotate(15deg);
+            background: rgba(15, 36, 64, 0.25);
+            animation: floatHex 18s ease-in-out infinite;
+        }
+        .bg-hex-small {
+            bottom: -80px;
+            left: -60px;
+            width: 280px;
+            height: 310px;
+            border: 1px solid rgba(144, 224, 239, 0.10);
+            border-radius: 35% 40% 30% 45% / 42% 35% 40% 38%;
+            transform: rotate(-10deg);
+            background: rgba(10, 28, 50, 0.3);
+            animation: floatHex 22s ease-in-out infinite reverse;
+        }
+        .bg-dots {
+            top: 25%;
+            left: 5%;
+            width: 180px;
+            height: 180px;
+            background-image: radial-gradient(circle, rgba(144, 224, 239, 0.2) 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+            animation: subtleDrift 30s linear infinite;
+        }
+        .bg-dots2 {
+            bottom: 20%;
+            right: 8%;
+            width: 140px;
+            height: 140px;
+            background-image: radial-gradient(circle, rgba(72, 202, 228, 0.18) 1px, transparent 1px);
+            background-size: 26px 26px;
+            animation: subtleDrift 35s linear infinite reverse;
+        }
+        .bg-line {
+            top: 40%;
+            right: 0;
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 180, 216, 0.25), transparent);
+            animation: scanLine 8s ease-in-out infinite;
+        }
+        .bg-line2 {
+            top: 62%;
+            left: 0;
+            width: 250px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(72, 202, 228, 0.2), transparent);
+            animation: scanLine 10s ease-in-out infinite 3s;
+        }
+
+        @keyframes floatHex {
+            0%,
+            100% {
+                transform: rotate(15deg) translate(0, 0);
+            }
+            25% {
+                transform: rotate(17deg) translate(15px, -20px);
+            }
+            50% {
+                transform: rotate(13deg) translate(-8px, -35px);
+            }
+            75% {
+                transform: rotate(16deg) translate(-18px, -10px);
+            }
+        }
+        @keyframes subtleDrift {
+            0% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(20px, -15px);
+            }
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+        @keyframes scanLine {
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: translateY(0);
+            }
+            50% {
+                opacity: 0.9;
+                transform: translateY(-12px);
+            }
+        }
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                box-shadow: 0 0 16px rgba(0, 180, 216, 0.2), 0 0 40px rgba(0, 180, 216, 0.06);
+            }
+            50% {
+                box-shadow: 0 0 28px rgba(0, 212, 255, 0.35), 0 0 56px rgba(0, 180, 216, 0.14);
+            }
+        }
+        @keyframes urgentPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 16px rgba(239, 68, 68, 0.3);
+                border-color: rgba(239, 68, 68, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 32px rgba(239, 68, 68, 0.6);
+                border-color: rgba(239, 68, 68, 0.9);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes revealBar {
+            from {
+                width: 0%;
+            }
+            to {
+                width: var(--target-width);
+            }
+        }
+
+        /* ── Main container ── */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 20px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* ── TOP HEADER BAR ── */
+        .top-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 14px 22px;
+            box-shadow: var(--shadow-card);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: rgba(15, 36, 64, 0.85);
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--accent-cyan), #0077b6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: var(--shadow-glow);
+            flex-shrink: 0;
+        }
+        .header-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .header-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+        }
+        .header-subtitle {
+            font-size: 0.8rem;
+            color: var(--accent-light);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .badge-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(0, 180, 216, 0.12);
+            border: 1px solid rgba(0, 180, 216, 0.3);
+            color: var(--accent-light);
+            white-space: nowrap;
+        }
+        .badge.b2 {
+            background: rgba(240, 192, 96, 0.12);
+            border-color: rgba(240, 192, 96, 0.35);
+            color: var(--gold);
+        }
+
+        /* ── TIMER ── */
+        .timer-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .timer-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 3px solid var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 18px rgba(0, 180, 216, 0.25);
+            transition: all var(--transition-smooth);
+            background: rgba(10, 22, 40, 0.7);
+        }
+        .timer-circle.warning {
+            border-color: var(--warning);
+            box-shadow: 0 0 22px rgba(245, 158, 11, 0.4);
+            animation: pulseGlow 1.2s ease-in-out infinite;
+        }
+        .timer-circle.danger {
+            border-color: var(--danger);
+            box-shadow: 0 0 26px rgba(239, 68, 68, 0.5);
+            animation: urgentPulse 0.7s ease-in-out infinite;
+        }
+        .timer-display {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.04em;
+        }
+        .timer-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            text-align: center;
+        }
+        .timer-ring-bg {
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px dashed rgba(72, 202, 228, 0.2);
+            animation: subtleDrift 12s linear infinite;
+            pointer-events: none;
+        }
+
+        /* ── MAIN LAYOUT ── */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .timer-section {
+                align-self: flex-end;
+            }
+        }
+
+        /* ── CARDS ── */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            box-shadow: var(--shadow-card);
+            transition: all var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-bright), var(--accent-cyan), transparent);
+            opacity: 0.5;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-elevated);
+            border-color: rgba(72, 202, 228, 0.35);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(72, 202, 228, 0.15);
+        }
+        .card-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            background: rgba(0, 180, 216, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.02em;
+        }
+        .card-subtitle {
+            font-size: 0.75rem;
+            color: var(--accent-light);
+            letter-spacing: 0.03em;
+        }
+
+        /* ── READING PASSAGE ── */
+        .reading-passage {
+            font-size: 0.95rem;
+            line-height: 1.75;
+            color: var(--text-light);
+            max-height: 420px;
+            overflow-y: auto;
+            padding-right: 8px;
+            scroll-behavior: smooth;
+        }
+        .reading-passage::-webkit-scrollbar {
+            width: 5px;
+        }
+        .reading-passage::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 10px;
+        }
+        .reading-passage::-webkit-scrollbar-thumb {
+            background: rgba(72, 202, 228, 0.35);
+            border-radius: 10px;
+        }
+        .reading-passage p {
+            margin-bottom: 12px;
+            text-indent: 1.5em;
+        }
+        .reading-passage p:first-child {
+            text-indent: 0;
+        }
+        .reading-passage .highlight-word {
+            color: var(--accent-bright);
+            font-weight: 600;
+            cursor: help;
+            border-bottom: 1px dotted rgba(72, 202, 228, 0.5);
+            transition: all var(--transition-fast);
+        }
+        .reading-passage .highlight-word:hover {
+            color: #fff;
+            border-bottom-color: #fff;
+        }
+        .reading-passage .paragraph-num {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--accent-cyan);
+            background: rgba(0, 180, 216, 0.1);
+            padding: 1px 7px;
+            border-radius: 10px;
+            margin-right: 6px;
+            vertical-align: middle;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── INFO CALLOUT BOX ── */
+        .callout-box {
+            background: rgba(0, 140, 220, 0.08);
+            border-left: 3px solid var(--accent-cyan);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 10px 14px;
+            margin: 14px 0;
+            font-size: 0.85rem;
+            color: var(--accent-light);
+            font-style: italic;
+        }
+        .callout-box strong {
+            color: var(--white);
+            font-style: normal;
+        }
+
+        /* ── TABLE (collocations) ── */
+        .colloc-table-wrap {
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .colloc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+        .colloc-table thead th {
+            background: rgba(0, 140, 220, 0.2);
+            color: var(--white);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 2px solid rgba(72, 202, 228, 0.4);
+            font-family: var(--font-main);
+        }
+        .colloc-table tbody td {
+            padding: 9px 14px;
+            border-bottom: 1px solid rgba(72, 202, 228, 0.1);
+            color: var(--text-light);
+            font-family: var(--font-main);
+        }
+        .colloc-table tbody tr {
+            transition: background var(--transition-fast);
+        }
+        .colloc-table tbody tr:hover {
+            background: rgba(0, 180, 216, 0.06);
+        }
+        .colloc-table .verb-cell {
+            font-weight: 700;
+            color: var(--accent-bright);
+            font-family: var(--font-mono);
+            letter-spacing: 0.03em;
+        }
+        .colloc-table .check-cell {
+            text-align: center;
+            font-size: 1rem;
+        }
+        .colloc-table select {
+            font-family: var(--font-main);
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--card-border);
+            background: var(--mid-blue);
+            color: var(--white);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .colloc-table select:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 8px rgba(0, 180, 216, 0.3);
+        }
+
+        /* ── BAR CHART ── */
+        .chart-container {
+            margin: 12px 0;
+            padding: 8px 0;
+        }
+        .chart-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 7px;
+        }
+        .bar-label {
+            width: 100px;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            text-align: right;
+            flex-shrink: 0;
+            letter-spacing: 0.02em;
+        }
+        .bar-track {
+            flex: 1;
+            height: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 9px;
+            overflow: hidden;
+            position: relative;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #0077b6, var(--accent-cyan), var(--accent-bright));
+            animation: revealBar 1.2s ease-out forwards;
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.3);
+        }
+        .bar-value {
+            width: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            font-family: var(--font-mono);
+            flex-shrink: 0;
+        }
+
+        /* ── MCQ Questions ── */
+        .mcq-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+        .mcq-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .mcq-list::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 8px;
+        }
+        .mcq-list::-webkit-scrollbar-thumb {
+            background: rgba(72, 202, 228, 0.3);
+            border-radius: 8px;
+        }
+        .mcq-item {
+            background: rgba(15, 36, 64, 0.5);
+            border: 1px solid rgba(72, 202, 228, 0.12);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            transition: all var(--transition-fast);
+        }
+        .mcq-item:hover {
+            border-color: rgba(72, 202, 228, 0.35);
+            background: rgba(15, 40, 70, 0.6);
+        }
+        .mcq-stem {
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 6px;
+            font-size: 0.88rem;
+            letter-spacing: 0.015em;
+        }
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .mcq-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 8px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+        .mcq-option:hover {
+            background: rgba(0, 180, 216, 0.08);
+            color: #fff;
+        }
+        .mcq-option input[type="radio"] {
+            accent-color: var(--accent-cyan);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+        .mcq-option.selected {
+            background: rgba(0, 180, 216, 0.14);
+            color: #fff;
+            border: 1px solid rgba(72, 202, 228, 0.3);
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all var(--transition-smooth);
+            border: none;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0077b6, #00a4d4);
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(0, 150, 210, 0.3);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 6px 26px rgba(0, 180, 216, 0.5);
+            transform: translateY(-2px);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(0, 150, 210, 0.25);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid rgba(72, 202, 228, 0.5);
+            color: var(--accent-light);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent-bright);
+            background: rgba(0, 180, 216, 0.08);
+            color: #fff;
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            pointer-events: none;
+            filter: grayscale(30%);
+        }
+
+        /* ── RESULTS OVERLAY ── */
+        .results-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(6, 13, 26, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+        }
+        .results-overlay.active {
+            display: flex;
+        }
+        .results-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-xl);
+            padding: 28px 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-elevated);
+            text-align: center;
+            animation: fadeInUp 0.5s ease-out;
+        }
+        .results-score {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent-bright);
+            font-family: var(--font-mono);
+            letter-spacing: 0.02em;
+            margin: 10px 0;
+        }
+        .results-grade {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin-bottom: 14px;
+        }
+        .results-detail {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+        .results-bar-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 4px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+        .results-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--success));
+            transition: width 1s ease-out;
+            box-shadow: 0 0 14px rgba(45, 212, 191, 0.4);
+        }
+
+        /* ── PROGRESS INDICATOR ── */
+        .progress-dots {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            transition: all var(--transition-fast);
+        }
+        .progress-dot.done {
+            background: var(--accent-bright);
+            box-shadow: 0 0 8px rgba(72, 202, 228, 0.5);
+        }
+        .progress-dot.current {
+            background: #fff;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+
+        /* ── TOOLTIP ── */
+        .tooltip-trigger {
+            position: relative;
+            cursor: help;
+            color: var(--accent-bright);
+            border-bottom: 1px dotted rgba(72, 202, 228, 0.5);
+        }
+        .tooltip-trigger:hover .tooltip-pop {
+            display: block;
+        }
+        .tooltip-pop {
+            display: none;
+            position: absolute;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--mid-blue);
+            color: #fff;
+            font-size: 0.72rem;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            white-space: nowrap;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-elevated);
+            z-index: 50;
+            letter-spacing: 0.02em;
+        }
+
+        /* ── Reflective prompt ── */
+        .reflection-prompt {
+            background: rgba(240, 192, 96, 0.07);
+            border: 1px dashed rgba(240, 192, 96, 0.3);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            font-size: 0.82rem;
+            color: var(--gold);
+            margin-top: 8px;
+            font-style: italic;
+        }
+        .reflection-prompt input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(240, 192, 96, 0.4);
+            color: var(--white);
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            padding: 4px 0;
+            width: 100%;
+            margin-top: 6px;
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+        .reflection-prompt input:focus {
+            border-bottom-color: var(--gold);
+        }
+
+        /* ── Misc ── */
+        .text-muted {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+        .mt-2 {
+            margin-top: 8px;
+        }
+        .mt-3 {
+            margin-top: 14px;
+        }
+        .mb-2 {
+            margin-bottom: 8px;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient background geometry -->
+    <div class="bg-geometry bg-hex-large"></div>
+    <div class="bg-geometry bg-hex-small"></div>
+    <div class="bg-geometry bg-dots"></div>
+    <div class="bg-geometry bg-dots2"></div>
+    <div class="bg-geometry bg-line"></div>
+    <div class="bg-geometry bg-line2"></div>
+
+    <!-- ─────────── MAIN APP ─────────── -->
+    <div class="app-container" id="appContainer">
+
+        <!-- ══════════ TOP HEADER ══════════ -->
+        <header class="top-header" id="topHeader">
+            <div class="header-left">
+                <div class="logo-icon">⚙️</div>
+                <div class="header-title-group">
+                    <span class="header-title">Killer Month 2 · Week 1</span>
+                    <span class="header-subtitle">Technology &amp; Inventions · Reading Assessment</span>
+                </div>
+                <div class="badge-row">
+                    <span class="badge">CEFR B1+ → B2</span>
+                    <span class="badge b2">FCE B2 First</span>
+                    <span class="badge">Reading Part 5</span>
+                </div>
+            </div>
+            <div class="timer-section">
+                <span class="timer-label">Time<br>Remaining</span>
+                <div class="timer-circle" id="timerCircle">
+                    <div class="timer-ring-bg"></div>
+                    <span class="timer-display" id="timerDisplay">10:00</span>
+                </div>
+                <div class="progress-dots" id="progressDots">
+                    <span class="progress-dot current" title="Reading Passage"></span>
+                    <span class="progress-dot" title="Vocabulary Check"></span>
+                    <span class="progress-dot" title="MCQ Questions"></span>
+                    <span class="progress-dot" title="Reflection"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ══════════ MAIN GRID ══════════ -->
+        <div class="main-grid">
+
+            <!-- ── LEFT COLUMN: READING + VOCAB + CHART ── -->
+            <div style="display:flex;flex-direction:column;gap:18px;">
+
+                <!-- READING CARD -->
+                <article class="card" id="readingCard">
+                    <div class="card-header">
+                        <div class="card-icon">📖</div>
+                        <div>
+                            <div class="card-title">Reading Passage</div>
+                            <div class="card-subtitle">B2 · Multiple-Choice Comprehension</div>
+                        </div>
+                    </div>
+                    <div class="reading-passage" id="readingPassage">
+                        <p>
+                            <span class="paragraph-num">1</span>
+                            Some of the most <span class="highlight-word tooltip-trigger">transformative<span class="tooltip-pop">causing a marked change</span></span> technologies in human history were not the result of careful, deliberate planning. Instead, they emerged from <span class="highlight-word tooltip-trigger">serendipitous<span class="tooltip-pop">occurring by chance in a happy way</span></span> moments—unexpected discoveries that observant individuals recognised as opportunities. The history of invention is filled with such stories, reminding us that curiosity and an open mind can be just as valuable as a meticulously structured research programme.
+                        </p>
+                        <p>
+                            <span class="paragraph-num">2</span>
+                            Consider the microwave oven, now a <span class="highlight-word tooltip-trigger">ubiquitous<span class="tooltip-pop">found everywhere</span></span> appliance in kitchens worldwide. In 1945, engineer Percy Spencer was working with radar equipment at the defence company Raytheon when he noticed that a chocolate bar in his pocket had melted. Intrigued, he began experimenting—first with popcorn kernels, then with an egg. The high-frequency radio waves he had been investigating were, quite literally, cooking food from the inside out. Within two years, the first commercial microwave oven, standing nearly six feet tall, was introduced to the market. What began as a melted chocolate bar <span class="highlight-word tooltip-trigger">paved the way<span class="tooltip-pop">created the conditions for</span></span> for a device that now saves millions of hours of cooking time every single day.
+                        </p>
+                        <p>
+                            <span class="paragraph-num">3</span>
+                            Equally remarkable is the story of the Post-it Note. In 1968, scientist Spencer Silver at 3M was attempting to develop an ultra-strong adhesive for aircraft construction. Instead, he accidentally created an adhesive that was weak, pressure-sensitive, and reusable—a <span class="highlight-word tooltip-trigger">seeming failure<span class="tooltip-pop">something that appears unsuccessful</span></span>. For years, Silver promoted his discovery within the company, but nobody could identify a practical use for it. It was not until 1974, when his colleague Art Fry needed a bookmark that would stay in place without damaging his hymn book, that the true potential of Silver's adhesive was finally recognised. Today, Post-it Notes are produced in over 4,000 variations and sold in more than 100 countries.
+                        </p>
+                        <div class="callout-box">
+                            <strong>💡 Key Insight:</strong> Both inventions share a common thread—an observant mind willing to see <em>possibility</em> where others might only see <em>accident</em> or <em>failure</em>.
+                        </div>
+                        <p>
+                            <span class="paragraph-num">4</span>
+                            What can we learn from these accounts? For one, the line between a laboratory mishap and a <span class="highlight-word tooltip-trigger">ground-breaking<span class="tooltip-pop">innovative; revolutionary</span></span> invention is often paper-thin. Secondly, institutions that encourage experimentation and tolerate productive failure may be better positioned to foster innovation. As the writer Arthur C. Clarke once observed, "The only way to discover the limits of the possible is to venture a little way past them into the impossible." The next time you heat your lunch in a microwave or jot a reminder on a sticky note, spare a thought for the happy accidents that made them possible.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- VOCABULARY + CHART CARD -->
+                <div class="card" id="vocabCard">
+                    <div class="card-header">
+                        <div class="card-icon">📝</div>
+                        <div>
+                            <div class="card-title">Use of English: Collocations</div>
+                            <div class="card-subtitle"><em>make / do / take</em> + noun combinations</div>
+                        </div>
+                    </div>
+                    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">
+                        Select the correct verb for each noun phrase below. These collocations frequently appear in <strong>FCE Use of English Part 1</strong>.
+                    </p>
+                    <div class="colloc-table-wrap">
+                        <table class="colloc-table" id="collocTable">
+                            <thead>
+                                <tr>
+                                    <th>Verb</th>
+                                    <th>Noun Phrase</th>
+                                    <th>Example Context</th>
+                                    <th>Your Choice</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="verb-cell">???</td>
+                                    <td>a <strong>breakthrough</strong></td>
+                                    <td>Scientists ___ a breakthrough in battery technology.</td>
+                                    <td class="check-cell">
+                                        <select data-answer="make" data-row="0" aria-label="Choose verb for 'a breakthrough'">
+                                            <option value="">—</option>
+                                            <option value="make">make</option>
+                                            <option value="do">do</option>
+                                            <option value="take">take</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="verb-cell">???</td>
+                                    <td><strong>research</strong></td>
+                                    <td>The team needs to ___ research before publishing.</td>
+                                    <td class="check-cell">
+                                        <select data-answer="do" data-row="1" aria-label="Choose verb for 'research'">
+                                            <option value="">—</option>
+                                            <option value="make">make</option>
+                                            <option value="do">do</option>
+                                            <option value="take">take</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="verb-cell">???</td>
+                                    <td>a <strong>risk</strong></td>
+                                    <td>Inventors must be willing to ___ a risk.</td>
+                                    <td class="check-cell">
+                                        <select data-answer="take" data-row="2" aria-label="Choose verb for 'a risk'">
+                                            <option value="">—</option>
+                                            <option value="make">make</option>
+                                            <option value="do">do</option>
+                                            <option value="take">take</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="verb-cell">???</td>
+                                    <td>an <strong>observation</strong></td>
+                                    <td>Percy Spencer ___ an observation that changed everything.</td>
+                                    <td class="check-cell">
+                                        <select data-answer="make" data-row="3" aria-label="Choose verb for 'an observation'">
+                                            <option value="">—</option>
+                                            <option value="make">make</option>
+                                            <option value="do">do</option>
+                                            <option value="take">take</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mini bar chart: Technology adoption -->
+                    <div class="chart-container">
+                        <div class="chart-title">📊 Estimated Years to Reach 100 Million Users (Selected Technologies)</div>
+                        <div class="bar-row">
+                            <span class="bar-label">Telephone</span>
+                            <div class="bar-track"><div class="bar-fill" style="--target-width:72%;width:72%;"></div></div>
+                            <span class="bar-value">~58 yrs</span>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">Television</span>
+                            <div class="bar-track"><div class="bar-fill" style="--target-width:45%;width:45%;"></div></div>
+                            <span class="bar-value">~36 yrs</span>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">Internet</span>
+                            <div class="bar-track"><div class="bar-fill" style="--target-width:20%;width:20%;"></div></div>
+                            <span class="bar-value">~16 yrs</span>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">Smartphones</span>
+                            <div class="bar-track"><div class="bar-fill" style="--target-width:10%;width:10%;background:linear-gradient(90deg,#0077b6,#00d4ff);"></div></div>
+                            <span class="bar-value">~8 yrs</span>
+                        </div>
+                        <p class="text-muted mt-2">Data source: Visual Capitalist / ITU — illustrative estimates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── RIGHT COLUMN: MCQ QUESTIONS + REFLECTION ── -->
+            <div style="display:flex;flex-direction:column;gap:18px;">
+                <div class="card" id="mcqCard">
+                    <div class="card-header">
+                        <div class="card-icon">❓</div>
+                        <div>
+                            <div class="card-title">Comprehension Questions</div>
+                            <div class="card-subtitle">6 Multiple-Choice Items · B2 Reading Part 5</div>
+                        </div>
+                    </div>
+                    <ol class="mcq-list" id="mcqList">
+                        <!-- Q1 -->
+                        <li class="mcq-item" data-q="1">
+                            <div class="mcq-stem">1. What is the <strong>main purpose</strong> of the text?</div>
+                            <div class="mcq-options">
+                                <label class="mcq-option"><input type="radio" name="q1" value="A"> A) To explain how to invent new technology</label>
+                                <label class="mcq-option"><input type="radio" name="q1" value="B"> B) To describe how some technologies were created by chance</label>
+                                <label class="mcq-option"><input type="radio" name="q1" value="C"> C) To argue that all inventions require careful planning</label>
+                                <label class="mcq-option"><input type="radio" name="q1" value="D"> D) To compare different types of kitchen appliances</label>
+                            </div>
+                        </li>
+                        <!-- Q2 -->
+                        <li class="mcq-item" data-q="2">
+                            <div class="mcq-stem">2. What was Percy Spencer doing when he made his discovery?</div>
+                            <div class="mcq-options">
+                                <label class="mcq-option"><input type="radio" name="q2" value="A"> A) Cooking chocolate in his kitchen</label>
+                                <label class="mcq-option"><input type="radio" name="q2" value="B"> B) Working with radar equipment</label>
+                                <label class="mcq-option"><input type="radio" name="q2" value="C"> C) Trying to create a new adhesive</label>
+                                <label class="mcq-option"><input type="radio" name="q2" value="D"> D) Experimenting with paper bookmarks</label>
+                            </div>
+                        </li>
+                        <!-- Q3 -->
+                        <li class="mcq-item" data-q="3">
+                            <div class="mcq-stem">3. What can be <strong>inferred</strong> about Spencer Silver's adhesive?</div>
+                            <div class="mcq-options">
+                                <label class="mcq-option"><input type="radio" name="q3" value="A"> A) It was immediately recognised as useful</label>
+                                <label class="mcq-option"><input type="radio" name="q3" value="B"> B) It took years before its potential was understood</label>
+                                <label class="mcq-option"><input type="radio" name="q3" value="C"> C) It was never used commercially</label>
+                                <label class="mcq-option"><input type="radio" name="q3" value="D"> D) It was stronger than expected</label>
+                            </div>
+                        </li>
+                        <!-- Q4 -->
+                        <li class="mcq-item" data-q="4">
+                            <div class="mcq-stem">4. The word <strong>"serendipitous"</strong> (paragraph 1) is closest in meaning to...</div>
+                            <div class="mcq-options">
+                                <label class="mcq-option"><input type="radio" name="q4" value="A"> A) intentional and planned</label>
+                                <label class="mcq-option"><input type="radio" name="q4" value="B"> B) fortunate and unexpected</label>
+                                <label class="mcq-option"><input type="radio" name="q4" value="C"> C) complicated and confusing</label>
+                                <label class="mcq-option"><input type="radio" name="q4" value="D"> D) purely scientific</label>
+                            </div>
+                        </li>
+                        <!-- Q5 -->
+                        <li class="mcq-item" data-q="5">
+                            <div class="mcq-stem">5. The <strong>writer's tone</strong> towards accidental inventions can best be described as...</div>
+                            <div class="mcq-options">
+                                <label class="mcq-option"><input type="radio" name="q5" value="A"> A) sceptical and doubtful</label>
+                                <label class="mcq-option"><input type="radio" name="q5" value="B"> B) enthusiastic and appreciative</label>
+                                <label class="mcq-option"><input type="radio" name="q5" value="C"> C) neutral and detached</label>
+                                <label class="mcq-option"><input type="radio" name="q5" value="D"> D) critical and disapproving</label>
+                            </div>
+                        </li>
+                        <!-- Q6 -->
+                        <li class="mcq-item" data-q="6">
+                            <div class="mcq-stem">6. In paragraph 3, <strong>"its potential"</strong> refers to...</div>
+                            <div class="mcq-options">
+                                <label class="mcq-option"><input type="radio" name="q6" value="A"> A) the microwave oven</label>
+                                <label class="mcq-option"><input type="radio" name="q6" value="B"> B) the radar technology</label>
+                                <label class="mcq-option"><input type="radio" name="q6" value="C"> C) the weak adhesive</label>
+                                <label class="mcq-option"><input type="radio" name="q6" value="D"> D) the chocolate bar</label>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- REFLECTION + SUBMIT -->
+                <div class="card" id="reflectionCard">
+                    <div class="card-header">
+                        <div class="card-icon">💬</div>
+                        <div>
+                            <div class="card-title">Exit Ticket: Reflection</div>
+                            <div class="card-subtitle">One new debate phrase + self-assessment</div>
+                        </div>
+                    </div>
+                    <div class="reflection-prompt">
+                        <strong>🔹 What new phrase or expression did you learn from this lesson that you could use in a debate?</strong>
+                        <input type="text" id="reflectionInput" placeholder="Type your phrase here... (e.g., 'While it is true that...')" maxlength="120">
+                    </div>
+                    <div class="flex-between mt-3">
+                        <span class="text-muted">✏️ Complete all sections before submitting</span>
+                        <button class="btn btn-primary" id="submitBtn" onclick="submitAssessment()">
+                            ✅ Submit Assessment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────── RESULTS OVERLAY ─────────── -->
+    <div class="results-overlay" id="resultsOverlay">
+        <div class="results-card">
+            <div style="font-size:2.5rem;margin-bottom:4px;">🏆</div>
+            <div class="card-title" style="font-size:1.1rem;">Assessment Complete</div>
+            <div class="results-score" id="resultsScore">0 / 10</div>
+            <div class="results-grade" id="resultsGrade"></div>
+            <div class="results-bar-track">
+                <div class="results-bar-fill" id="resultsBarFill" style="width:0%;"></div>
+            </div>
+            <div class="results-detail" id="resultsDetail"></div>
+            <div class="results-detail text-muted" id="reflectionFeedback"></div>
+            <button class="btn btn-outline mt-3" onclick="resetAssessment()" style="margin-top:16px;">
+                🔄 Retake Assessment
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ── CONSTANTS ──
+            const TOTAL_TIME_SEC = 600; // 10 minutes = 600 seconds
+            const MCQ_ANSWERS = {
+                q1: 'B',
+                q2: 'B',
+                q3: 'B',
+                q4: 'B',
+                q5: 'B',
+                q6: 'C'
+            };
+            const COLLOC_ANSWERS = [
+                'make', // a breakthrough
+                'do', // research
+                'take', // a risk
+                'make' // an observation
+            ];
+            const TOTAL_MCQ = Object.keys(MCQ_ANSWERS).length; // 6
+            const TOTAL_COLLOC = COLLOC_ANSWERS.length; // 4
+            const TOTAL_POSSIBLE = TOTAL_MCQ + TOTAL_COLLOC; // 10
+
+            // ── STATE ──
+            let timeRemaining = TOTAL_TIME_SEC;
+            let timerInterval = null;
+            let isSubmitted = false;
+            let assessmentFinished = false;
+
+            // ── DOM REFS ──
+            const timerDisplay = document.getElementById('timerDisplay');
+            const timerCircle = document.getElementById('timerCircle');
+            const resultsOverlay = document.getElementById('resultsOverlay');
+            const resultsScore = document.getElementById('resultsScore');
+            const resultsGrade = document.getElementById('resultsGrade');
+            const resultsBarFill = document.getElementById('resultsBarFill');
+            const resultsDetail = document.getElementById('resultsDetail');
+            const reflectionFeedback = document.getElementById('reflectionFeedback');
+            const submitBtn = document.getElementById('submitBtn');
+            const reflectionInput = document.getElementById('reflectionInput');
+            const progressDots = document.getElementById('progressDots');
+            const allMcqOptions = document.querySelectorAll('.mcq-option input[type="radio"]');
+            const allCollocSelects = document.querySelectorAll('#collocTable select');
+
+            // ── FORMAT TIME ──
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+            }
+
+            // ── UPDATE TIMER UI ──
+            function updateTimerUI() {
+                timerDisplay.textContent = formatTime(timeRemaining);
+                // Remove all state classes
+                timerCircle.classList.remove('warning', 'danger');
+                if (timeRemaining <= 60) {
+                    timerCircle.classList.add('danger');
+                } else if (timeRemaining <= 180) {
+                    timerCircle.classList.add('warning');
+                }
+            }
+
+            // ── UPDATE PROGRESS DOTS ──
+            function updateProgressDots() {
+                const dots = progressDots.querySelectorAll('.progress-dot');
+                const mcqAnswered = Object.keys(MCQ_ANSWERS).filter(qKey => {
+                    const selected = document.querySelector(`input[name="${qKey}"]:checked`);
+                    return selected !== null;
+                }).length;
+                const collocAnswered = Array.from(allCollocSelects).filter(s => s.value !== '').length;
+                const totalAnswered = mcqAnswered + collocAnswered;
+                const reflectionFilled = reflectionInput.value.trim().length > 0;
+
+                // Reset all dots
+                dots.forEach(d => { d.classList.remove('done', 'current'); });
+                // Dot 0: Reading (always "done" once they scroll or after 30s — we mark it done after first interaction)
+                // Dot 1: Vocab (collocations)
+                // Dot 2: MCQ
+                // Dot 3: Reflection
+                const sectionStatuses = [
+                    true, // reading — always considered accessed
+                    collocAnswered >= TOTAL_COLLOC,
+                    mcqAnswered >= TOTAL_MCQ,
+                    reflectionFilled
+                ];
+                let lastDoneIndex = -1;
+                sectionStatuses.forEach((status, i) => {
+                    if (status) {
+                        dots[i].classList.add('done');
+                        lastDoneIndex = i;
+                    }
+                });
+                // Mark the next incomplete one as current
+                const nextIndex = lastDoneIndex + 1;
+                if (nextIndex < dots.length) {
+                    dots[nextIndex].classList.add('current');
+                } else if (lastDoneIndex === dots.length - 1) {
+                    // all done
+                    dots.forEach(d => d.classList.add('done'));
+                }
+            }
+
+            // ── HIGHLIGHT SELECTED MCQ OPTION ──
+            function highlightSelectedOption(radio) {
+                const mcqItem = radio.closest('.mcq-item');
+                if (!mcqItem) return;
+                // Remove 'selected' from all options in this question
+                mcqItem.querySelectorAll('.mcq-option').forEach(opt => opt.classList.remove('selected'));
+                // Add 'selected' to the parent label
+                const label = radio.closest('.mcq-option');
+                if (label && radio.checked) {
+                    label.classList.add('selected');
+                }
+                updateProgressDots();
+                checkAllAnswered();
+            }
+
+            // ── CHECK IF ALL QUESTIONS ANSWERED ──
+            function checkAllAnswered() {
+                const allMcqDone = Object.keys(MCQ_ANSWERS).every(qKey => {
+                    return document.querySelector(`input[name="${qKey}"]:checked`) !== null;
+                });
+                const allCollocDone = Array.from(allCollocSelects).every(s => s.value !== '');
+                const reflectionDone = reflectionInput.value.trim().length > 0;
+                if (allMcqDone && allCollocDone && reflectionDone && !isSubmitted) {
+                    submitBtn.style.animation = 'pulseGlow 1.5s ease-in-out infinite';
+                } else {
+                    submitBtn.style.animation = '';
+                }
+            }
+
+            // ── CALCULATE SCORE ──
+            function calculateScore() {
+                let mcqCorrect = 0;
+                Object.entries(MCQ_ANSWERS).forEach(([qKey, correctVal]) => {
+                    const selected = document.querySelector(`input[name="${qKey}"]:checked`);
+                    if (selected && selected.value === correctVal) {
+                        mcqCorrect++;
+                    }
+                });
+                let collocCorrect = 0;
+                allCollocSelects.forEach((select, index) => {
+                    if (select.value === COLLOC_ANSWERS[index]) {
+                        collocCorrect++;
+                    }
+                });
+                return {
+                    mcqCorrect,
+                    collocCorrect,
+                    total: mcqCorrect + collocCorrect,
+                    mcqTotal: TOTAL_MCQ,
+                    collocTotal: TOTAL_COLLOC,
+                    grandTotal: TOTAL_POSSIBLE
+                };
+            }
+
+            // ── GET GRADE ──
+            function getGrade(score, total) {
+                const pct = (score / total) * 100;
+                if (pct >= 90) return { grade: '🌟 Outstanding — B2 Ready!', color: '#2dd4bf' };
+                if (pct >= 75) return { grade: '👍 Strong Performance — B1+ Secure', color: '#48cae4' };
+                if (pct >= 60) return { grade: '📘 On Track — B1 Level', color: '#f0c060' };
+                if (pct >= 40) return { grade: '📖 Needs Review — Approaching B1', color: '#f59e0b' };
+                return { grade: '🔍 Keep Practising — Foundational', color: '#ef4444' };
+            }
+
+            // ── SUBMIT ASSESSMENT ──
+            function submitAssessment() {
+                if (isSubmitted || assessmentFinished) return;
+                // Stop timer
+                if (timerInterval) clearInterval(timerInterval);
+                isSubmitted = true;
+                assessmentFinished = true;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitted ✓';
+                submitBtn.style.animation = '';
+
+                const scoreData = calculateScore();
+                const gradeInfo = getGrade(scoreData.total, scoreData.grandTotal);
+                const pct = Math.round((scoreData.total / scoreData.grandTotal) * 100);
+
+                // Update results overlay
+                resultsScore.textContent = scoreData.total + ' / ' + scoreData.grandTotal;
+                resultsGrade.textContent = gradeInfo.grade;
+                resultsGrade.style.color = gradeInfo.color;
+                resultsBarFill.style.width = pct + '%';
+                resultsDetail.innerHTML = `
+                    <strong>Reading MCQ:</strong> ${scoreData.mcqCorrect}/${scoreData.mcqTotal} correct &nbsp;|&nbsp;
+                    <strong>Collocations:</strong> ${scoreData.collocCorrect}/${scoreData.collocTotal} correct<br>
+                    <span style="color:${gradeInfo.color};">Overall: ${pct}%</span>
+                `;
+                const reflectionVal = reflectionInput.value.trim();
+                if (reflectionVal.length > 0) {
+                    reflectionFeedback.textContent = '💬 Your debate phrase: "' + reflectionVal + '" — Great reflection!';
+                } else {
+                    reflectionFeedback.textContent = '💬 Consider adding a debate phrase next time to strengthen your speaking skills.';
+                }
+
+                // Show overlay
+                resultsOverlay.classList.add('active');
+                updateProgressDots();
+                // Mark all dots done
+                const dots = progressDots.querySelectorAll('.progress-dot');
+                dots.forEach(d => { d.classList.add('done');
+                    d.classList.remove('current'); });
+
+                // Disable all inputs
+                allMcqOptions.forEach(r => r.disabled = true);
+                allCollocSelects.forEach(s => s.disabled = true);
+                reflectionInput.disabled = true;
+
+                // Scroll to top to see results
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // ── RESET ASSESSMENT ──
+            function resetAssessment() {
+                // Clear state
+                if (timerInterval) clearInterval(timerInterval);
+                timeRemaining = TOTAL_TIME_SEC;
+                isSubmitted = false;
+                assessmentFinished = false;
+                updateTimerUI();
+                timerCircle.classList.remove('warning', 'danger');
+
+                // Clear all radio selections
+                allMcqOptions.forEach(r => {
+                    r.checked = false;
+                    r.disabled = false;
+                });
+                // Clear selected classes
+                document.querySelectorAll('.mcq-option').forEach(opt => opt.classList.remove('selected'));
+
+                // Clear collocation selects
+                allCollocSelects.forEach(s => {
+                    s.value = '';
+                    s.disabled = false;
+                });
+
+                // Clear reflection
+                reflectionInput.value = '';
+                reflectionInput.disabled = false;
+
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.textContent = '✅ Submit Assessment';
+                submitBtn.style.animation = '';
+
+                // Hide overlay
+                resultsOverlay.classList.remove('active');
+
+                // Reset progress dots
+                const dots = progressDots.querySelectorAll('.progress-dot');
+                dots.forEach(d => { d.classList.remove('done', 'current'); });
+                if (dots.length > 0) dots[0].classList.add('current');
+
+                // Reset results bar
+                resultsBarFill.style.width = '0%';
+
+                // Restart timer
+                startTimer();
+                updateProgressDots();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // ── START TIMER ──
+            function startTimer() {
+                if (timerInterval) clearInterval(timerInterval);
+                updateTimerUI();
+                timerInterval = setInterval(() => {
+                    timeRemaining--;
+                    updateTimerUI();
+                    updateProgressDots();
+                    if (timeRemaining <= 0) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        if (!isSubmitted && !assessmentFinished) {
+                            submitAssessment();
+                        }
+                    }
+                }, 1000);
+            }
+
+            // ── EVENT LISTENERS ──
+            allMcqOptions.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    highlightSelectedOption(this);
+                });
+            });
+
+            allCollocSelects.forEach(select => {
+                select.addEventListener('change', function() {
+                    updateProgressDots();
+                    checkAllAnswered();
+                    // Update the verb cell in the same row
+                    const row = this.closest('tr');
+                    if (row) {
+                        const verbCell = row.querySelector('.verb-cell');
+                        if (verbCell && this.value) {
+                            verbCell.textContent = this.value;
+                            verbCell.style.color = '#2dd4bf';
+                        } else if (verbCell && !this.value) {
+                            verbCell.textContent = '???';
+                            verbCell.style.color = '';
+                        }
+                    }
+                });
+            });
+
+            reflectionInput.addEventListener('input', function() {
+                updateProgressDots();
+                checkAllAnswered();
+            });
+
+            // ── INITIAL SETUP ──
+            updateTimerUI();
+            updateProgressDots();
+            startTimer();
+
+            // Mark reading as "in progress" after 10 seconds of page load
+            setTimeout(() => {
+                updateProgressDots();
+            }, 10000);
+
+            // Expose functions globally
+            window.submitAssessment = submitAssessment;
+            window.resetAssessment = resetAssessment;
+
+            // Warn before leaving
+            window.addEventListener('beforeunload', function(e) {
+                if (!isSubmitted && timeRemaining > 0 && (
+                        document.querySelector('input[type="radio"]:checked') ||
+                        Array.from(allCollocSelects).some(s => s.value !== '') ||
+                        reflectionInput.value.trim().length > 0
+                    )) {
+                    e.preventDefault();
+                    e.returnValue = 'You have unsaved progress. Are you sure you want to leave?';
+                    return e.returnValue;
+                }
+            });
+
+            console.log('🚀 Killer Month 2 · Week 1 | B2 Reading Assessment ready.');
+            console.log('⏱️ Timer: 10 minutes | 📖 Theme: Technology & Inventions');
+            console.log('📋 ' + TOTAL_MCQ + ' MCQ questions + ' + TOTAL_COLLOC + ' collocation items = ' + TOTAL_POSSIBLE +
+                ' total points');
+        })();
+    </script>
+</body>
+</html>
